@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jayasree!</title>
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Background Slideshow */
+        .background-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideShow 18s infinite;
+        }
+
+        .bg-slide:nth-child(1) {
+            background-image: url('3.jpg'); /* Replace with your image file */
+            animation-delay: 0s;
+        }
+
+        .bg-slide:nth-child(2) {
+            background-image: url('2.jpg'); /* Replace with your image file */
+            animation-delay: 6s;
+        }
+
+        .bg-slide:nth-child(3) {
+            background-image: url('1.jpg'); /* Replace with your image file */
+            animation-delay: 12s;
+        }
+
+        @keyframes slideShow {
+            0%, 20% { opacity: 1; }
+            33%, 100% { opacity: 0; }
+        }
+
+        /* Light overlay for text readability */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            z-index: -1;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            margin-top: 0;
+        }
+
+        /* Sections & Content Width (shorter paragraphs) */
+        section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .content {
+            max-width: 750px;  /* makes paragraphs shorter & easier to read */
+            margin: 0 auto;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: #ffeaa7;
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Typing Animation */
+        .typing {
+            border-right: 2px solid #333;
+            animation: blink 1s infinite;
+            display: inline-block;
+            padding-right: 5px;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #333; }
+        }
+
+        /* Glow Animation */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #ffd700; }
+            to { text-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700; }
+        }
+
+        /* Photo Gallery (normal size) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+
+        .gallery figure {
+            margin: 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .gallery figcaption {
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Bigger Showcase Gallery */
+        .gallery-large img {
+            height: 380px;  /* bigger height */
+        }
+
+        /* Cards for Bond & Memories */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 30px auto 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 250px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Qualities List */
+        .qualities {
+            list-style: none;
+            padding: 0;
+            margin: 20px auto 0;
+            max-width: 750px;
+        }
+
+        .qualities li {
+            background: rgba(255, 255, 255, 0.9);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section { padding: 40px 15px; }
+            .cards { flex-direction: column; align-items: center; }
+            .gallery img,
+            .gallery-large img {
+                height: 240px;
+            }
+        }
+
+        /* Hero Section Full Height */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Audio */
+        audio {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.5;
+            z-index: 2;
+        }
+
+        footer {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Slideshow -->
+    <div class="background-slideshow">
+        <!-- Replace bg1.jpg, bg2.jpg, bg3.jpg with your real image files -->
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+    </div>
+    <div class="background-overlay"></div>
+
+    <!-- Background Music -->
+    <audio autoplay loop>
+        <!-- Replace with your real instrumental file -->
+        <source src="placeholder-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="confetti" id="confetti"></div>
+        <div class="content">
+            <h1>Happy Birthday, Jayasree 🎉💛</h1>
+            <p>“To the person who is my bestie, my sister-like soul, my guide, and the purest support in my life.”</p>
+            <button class="btn" onclick="scrollToSection('message')">Let’s Begin 💛</button>
+        </div>
+    </section>
+
+    <!-- Main Birthday Message -->
+    <section id="message">
+        <div class="content">
+            <h2>A Heartfelt Message from Kapil</h2>
+            <p>
+                Jayasree, on your special day, I want to take a moment to celebrate you – 
+                the incredible person who has been my rock through thick and thin. You are not just a friend; 
+                you're like the sister I never had, always there with care and wisdom.
+            </p>
+            <p>
+                Sometimes you scold me like a mother, guiding me with patience and love, and other times, 
+                you're the bestie who shares unfiltered laughs and secrets. Your support has been unwavering, 
+                your kindness boundless, and your presence a constant source of strength.
+            </p>
+            <p>
+                Thank you for being the purest bond in my life, for your guidance, and for always believing in me. 
+                You make the world brighter just by being you. Happy Birthday, my dear friend! 🎂✨🙌
+            </p>
+        </div>
+    </section>
+
+    <!-- Photo Gallery (Normal Size) -->
+    <section id="gallery">
+        <div class="content">
+            <h2>Memories with Jayasree</h2>
+        </div>
+        <div class="gallery">
+            <figure>
+                <!-- Replace with your photo file -->
+                <img src="IMG-20251001-WA0013.jpg" alt="Jayasree smiling">
+                <figcaption>“The Smile That Makes Days Better”</figcaption>
+            </figure>
+            <figure>
+                <img src="IMG-20251001-WA0078.jpg" alt="Jayasree supporting">
+                <figcaption>“My Forever Support System”</figcaption>
+            </figure>
+            <figure>
+                <img src="IMG-20251001-WA0081.jpg" alt="Jayasree with big heart">
+                <figcaption>“Bestie with a Big Heart”</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Bigger Showcase Images -->
+    <section id="showcase">
+        <div class="content">
+            <h2>Big Moments with Jayasree 📸</h2>
+            <p>Some moments deserve a bigger frame – just like the place you have in my life.</p>
+        </div>
+        <div class="gallery gallery-large">
+            <!-- Add more / bigger images here -->
+            <figure>
+                <img src="IMG-20251001-WA0114.jpg" alt="Special moment 1">
+                <figcaption>“A memory I’ll never forget”</figcaption>
+            </figure>
+            <figure>
+                <img src="IMG-20251001-WA0121.jpg" alt="Special moment 2">
+                <figcaption>“Your presence makes everything better”</figcaption>
+            </figure>
+            <figure>
+                <img src="IMG-20251001-WA0188.jpg" alt="Special moment 3">
+                <figcaption>“Purest bond, purest smile”</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Name Highlight -->
+    <section id="name">
+        <div class="content">
+            <h1 class="glow">Jayasree</h1>
+            <p class="typing">People like Jayasree don’t happen twice in life.</p>
+        </div>
+    </section>
+
+    <!-- Bond & Memories -->
+    <section id="bond">
+        <div class="content">
+            <h2>Our Bond & Cherished Memories</h2>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <h3>Bestie Moments</h3>
+                <p>Those endless chats and laughs that make life fun – you're my go-to person for everything!</p>
+            </div>
+            <div class="card">
+                <h3>Sister-like Care</h3>
+                <p>You look out for me like a sister, always checking in and offering the best advice.</p>
+            </div>
+            <div class="card">
+                <h3>Mother-like Scolding 😂</h3>
+                <p>Your gentle scoldings keep me on track – thank you for caring enough to guide me!</p>
+            </div>
+            <div class="card">
+                <h3>Unfiltered Conversations</h3>
+                <p>We talk about everything, no holds barred – that's the beauty of our bond.</p>
+            </div>
+            <div class="card">
+                <h3>The Support Only She Gives</h3>
+                <p>Your unwavering support lifts me up, no matter what – I'm grateful every day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Qualities -->
+    <section id="qualities">
+        <div class="content">
+            <h2>What Makes Jayasree Special</h2>
+            <ul class="qualities">
+                <li>Her boundless kindness that brightens everyone's day.</li>
+                <li>Her wise guidance that helps navigate life's challenges.</li>
+                <li>Her protective nature, always looking out for those she cares about.</li>
+                <li>Her infectious humor that turns frowns into smiles.</li>
+                <li>Her unwavering honesty, even when it's tough to hear.</li>
+                <li>Her incredible patience, especially with my quirks!</li>
+                <li>Her pure heart that inspires everyone around her.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Closing Note -->
+    <section id="closing">
+        <div class="content">
+            <h2>A Final Note</h2>
+            <p>
+                Thank you for being a blessing in my life, Jayasree. You are one of the purest bonds I have, 
+                and I pray you stay happy, healthy, and successful always.
+            </p>
+            <p>
+                I am always proud of you, and here's to many more adventures together! 💛✨
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with care by Kapil for Jayasree — because she deserves something special.</p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling Function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Confetti Animation Script
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.animationDelay = Math.random() * 5 + 's';
+                piece.style.background = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1'][Math.floor(Math.random() * 4)];
+                confettiContainer.appendChild(piece);
+            }
+        }
+        createConfetti();
+
+        // Typing Animation for Name Highlight (simulate typing effect)
+        const typingText = document.querySelector('.typing');
+        const text = "People like Jayasree don’t happen twice in life.";
+        let index = 0;
+
+        function typeWriter() {
+            if (!typingText) return;
+            if (index < text.length) {
+                typingText.innerHTML = text.substring(0, index + 1);
+                index++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+
+        window.onload = () => {
+            setTimeout(typeWriter, 2000); // Start after page load
+        };
+    </script>
+</body>
+</html>
